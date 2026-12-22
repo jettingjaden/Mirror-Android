@@ -1,0 +1,6 @@
+/dist/
+/engine/
+/.engine-download/
+*.user
+*.pdb
+/preview.png
