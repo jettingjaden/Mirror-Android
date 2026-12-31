@@ -1,43 +1,21 @@
-# 映窗 Mirror
+# 映窗 Mirror v8
 
-在 Windows 上通过 USB 或 Wi-Fi 投屏并操作安卓手机。支持声音转发、三档画质、窗口置顶，以及手机显示屏熄灭后继续投屏。
+在 Windows 上查看和操作 Android 手机。工作台提供设备管理、投屏设置、动态壁纸和本机 MCP 接口。
 
-## 快速开始
+## 下载与启动
 
-1. 从 [GitHub Releases](../../releases/latest) 下载并解压 Windows x64 压缩包。
-2. 首次运行 `setup-engine.cmd`，等待它从 scrcpy 官方发布页下载并校验投屏组件。
-3. 双击 `Mirror.exe`。在手机上打开「USB 调试」，用数据线连接电脑并确认调试授权。
-4. 在列表中选中手机，点击「开始投屏」。
+从 [v8.0.0 发布页](https://github.com/jettingjaden/Mirror-Android/releases/tag/v8.0.0) 下载 **Mirror-v8-Windows-Android.zip**，完整解压后打开 Mirror-v8 目录中的 `Mirror.exe`。合包已含 scrcpy 5.1 和 ADB。需要 Windows 10/11 x64、.NET Framework 4.8 和 Microsoft Edge WebView2 Runtime。
 
-需要 Windows 10 或 11 x64 和 .NET Framework 4.8。手机无需安装 App。无线调试与声音转发需要 Android 11 或更新版本。
+- **USB 投屏**　手机开启 USB 调试，连接数据线并确认授权。在「设备」中选中手机，按需调整「投屏」中的画质、声音和键鼠选项，再开始投屏。此方式无需安装 APK。
+- **无线调试**　在同一可信网络中，使用手机无线调试页面的配对地址和配对码完成配对，再用连接地址连接。配对端口和连接端口可能不同。
+- **手机端测试版**　合包的 `mobile` 目录包含 Android 8+ 测试签名 APK。通过 HTTP 分享画面和基础手势，仅限可信局域网或 VPN。请勿公开连接密钥或将 8848 端口映射到公网。详见[手机端指南](mobile/README.md)。
 
-## 无线投屏
+## 本机 MCP
 
-手机和电脑先接入同一个 Wi-Fi。手机进入「开发者选项 → 无线调试 → 使用配对码配对设备」。
-
-1. 在映窗中点「无线连接」，填入手机配对弹窗显示的 IP、端口和六位配对码，再点「配对」。
-2. 回到手机「无线调试」主页，将主页显示的 IP 和端口填入第二行，再点「连接」。连接端口通常和配对端口不同。
-3. 回到映窗主窗口，选中设备并开始投屏。
-
-## 键鼠与息屏
-
-- **跟随电脑光标**是默认模式。鼠标移入投屏画面后可点击、滚动手机，移出窗口即可操作电脑。输入文字前先点一下投屏画面。
-- 小米或 Redmi 手机可以投屏但点不动时，在手机「开发者选项」中额外开启 **USB 调试（安全设置）**，重启手机再投屏。它和普通的「USB 调试」是两个开关。也可切换到「外接鼠标和键盘（兼容模式）」，该模式会捕获鼠标，单按左 `Alt` 可释放。[scrcpy 官方说明](https://github.com/Genymobile/scrcpy/blob/v5.1/README.md#prerequisites)
-- 先解锁手机，勾选「手机屏幕熄灭」再开始投屏。投屏时可在画面窗口按左 `Alt+O` 熄灭手机显示，按左 `Alt+Shift+O` 重新点亮。系统锁屏仍需要正常解锁。
+先打开映窗，再将解压目录中的 `MirrorMcp.exe` 作为 stdio 服务注册到客户端。支持查询状态、列出设备、连接、启动、停止和截图。截图保存在当前用户的「图片/Mirror」目录。
 
 ## 从源码构建
 
-在 Windows 命令提示符中进入项目根目录，执行：
+在 Windows 运行 `build.cmd` 编译桌面程序和 MCP 服务，再运行 `dist\setup-engine.cmd` 下载并校验 scrcpy。仓库包含 WebView2 的 x64 加载器和托管依赖，许可见 [WebView2-LICENSE.txt](WebView2-LICENSE.txt)。手机端独立构建，用 Android Studio 打开 `mobile` 目录。
 
-```bat
-build.cmd
-cd dist
-setup-engine.cmd
-Mirror.exe
-```
-
-`Mirror.cs` 包含 WinForms 界面和 scrcpy 启动配置。`build.cmd` 使用 Windows 上的 .NET Framework C# 编译器，生成 `dist\Mirror.exe`。安装脚本下载 [scrcpy v5.1 官方发行包](https://github.com/Genymobile/scrcpy/releases/tag/v5.1) 并校验 SHA-256。若网络无法下载，可手动解压官方 Windows x64 发行包，将其内含 `scrcpy.exe` 和 `adb.exe` 的文件夹命名为 `engine`，与 `Mirror.exe` 放在同一目录。
-
-## 许可证与致谢
-
-映窗源码使用 [MIT 许可证](LICENSE)。scrcpy 和它的依赖使用各自的上游许可，详情见官方发行包。项目参考了 [AndroidUPnPDemo](https://github.com/zaneCC/AndroidUPnPDemo) 的投屏使用场景，实时整屏镜像由 [scrcpy](https://github.com/Genymobile/scrcpy) 提供。
+真机投屏、声音、手机端授权与手势、VPN 连接和动态壁纸播放仍待验证。详见[路线图](ROADMAP.md)。

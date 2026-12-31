@@ -4,3 +4,10 @@
 *.user
 *.pdb
 /preview.png
+
+/mobile/.gradle/
+/mobile/.idea/
+/mobile/local.properties
+/mobile/**/build/
+*.keystore
+*.jks
